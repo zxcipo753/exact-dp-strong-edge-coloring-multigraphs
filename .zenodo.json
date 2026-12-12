@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "The correspondence Erdős–Nešetřil conjecture for large maximum degree: exact parity-sharp DP-strong edge coloring of loopless multigraphs",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Wu, Peiwei",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": [],
+        "role": {
+          "id": "contactperson"
+        }
+      }
+    ],
+    "publication_date": "2026-12-13",
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>For every integer Δ ≥ Δ₀ and every finite loopless multigraph G of maximum degree at most Δ, the correspondence chromatic number of L(G)² is at most K = Δ² + ⌊Δ/2⌋². Here e₀ = 2<sup>−10<sup>166</sup></sup> and Δ₀ = e₀<sup>−1600000</sup>. Degrees count edge copies. Every pair of conflicting copies may carry an arbitrary matching of forbidden options, with no cycle-consistency condition. The bound is independent of the order of G and requires no further restriction on multiplicities. Complete five-cycle blow-ups attain equality for both parities already among simple graphs.</p>\n<p>A reciprocal inequality for sets of edge copies with few nonconflicting pairs separates two cases. Under a reciprocal gap, sparse sampling removes incompatible changes of a partial coloring. A weighted argument on a dominator tree then finds a path and a cycle meeting just at a common end with two nonadjacent predecessors. Near equality, weighted position counts and a bound on missing joins at prescribed endpoints force five nearly complete consecutive links.</p>\n<p>Every coloring of the exterior of the enlarged five-part core extends. When transport agrees on most triangles at two nonconflicting rows, a common pivot aligns their prohibitions at most other rows. Frequent discrepancies instead yield compatible choices that prohibit the same option at a postponed row. Signed part-size deviations give the exact odd correction. A random greedy order protects the remaining options on crossing edges.</p>\n<p>For every odd Δ ≥ 5, a full K-correspondence cover of a simple graph admits a partial coloring with a single uncolored crossing edge at which no option is free or can be freed by uncoloring a single unfrozen neighbor. The same fixed exterior admits a full extension after the core is recolored.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "DP-strong edge coloring"
+      },
+      {
+        "subject": "correspondence coloring"
+      },
+      {
+        "subject": "strong chromatic index"
+      },
+      {
+        "subject": "Erdős–Nešetřil conjecture"
+      },
+      {
+        "subject": "loopless multigraph"
+      },
+      {
+        "subject": "strong clique"
+      },
+      {
+        "subject": "induced matching"
+      },
+      {
+        "subject": "five-cycle blow-up"
+      },
+      {
+        "subject": "dominator tree"
+      },
+      {
+        "subject": "Lovász local lemma"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/exact-dp-strong-edge-coloring-multigraphs/releases/tag/v1.0.0",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementedby"
+        },
+        "resource_type": {
+          "id": "software"
+        }
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "main.pdf"
+  }
+}
