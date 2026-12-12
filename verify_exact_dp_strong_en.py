@@ -1329,15 +1329,23 @@ def audit_directed():
     print("Reachable digraphs",count,"routes checked",witnesses)
 
 
-def acceptable(edges, k, shifts, assignment):
-    if set(assignment)!=set(range(len(edges))) or any(not 0<=c<k for c in assignment.values()):
+def acceptable_partial(edges, k, shifts, assignment):
+    if any(i < 0 or i >= len(edges) for i in assignment):
+        return False
+    if any(not 0 <= c < k for c in assignment.values()):
         return False
     adj=neighborhoods(edges)
-    for x,y in combinations(range(len(edges)),2):
+    for x,y in combinations(assignment,2):
         if conflict(adj,edges[x],edges[y]):
             if (shifts[x][y]+shifts[y][x])%k or (assignment[x]+shifts[x][y])%k==assignment[y]:
                 return False
     return True
+
+
+def acceptable(edges, k, shifts, assignment):
+    if set(assignment)!=set(range(len(edges))):
+        return False
+    return acceptable_partial(edges, k, shifts, assignment)
 
 
 def greedy(edges, k, shifts, order):
@@ -1646,7 +1654,7 @@ def guarded_crossing():
                 return j-q+1-i
             return 0
         shifts=[[offset(i,j) for j in range(len(edges))] for i in range(len(edges))]
-        need(acceptable(edges[:-1],k,shifts,dict(enumerate(old))),"partial crossing colors")
+        need(acceptable_partial(edges,k,shifts,dict(enumerate(old))),"partial crossing colors")
         blocks=Counter((old[i]+shifts[i][-1])%k for i,e in enumerate(edges[:-1])
                        if conflict(adj,e,crossing))
         need(all(blocks[i]==1 for i in range(q)) and all(blocks[i]>=2 for i in range(q,k)),
@@ -1698,6 +1706,10 @@ def dp_controls(reject):
     reject("asymmetric-cover",acceptable(e,3,[[0,1],[0,0]],{0:0,1:2}))
     reject("missing-assignment",acceptable(e,3,[[0,1],[2,0]],{0:0}))
     reject("assignment-out-of-range",acceptable(e,3,[[0,1],[2,0]],{0:0,1:3}))
+    ec=[(0,1),(2,3),(1,2)]
+    zc=[[0]*3 for _ in range(3)]
+    need(acceptable_partial(ec,3,zc,{0:0,1:1}),"valid partial crossing")
+    reject("uncolored-crossing-witnessed-conflict",acceptable_partial(ec,3,zc,{0:0,1:0}))
     reject("marked-cycle-as-forest",forest(3,7))
     g=bit(0,1)|bit(2,3)|bit(0,4)|bit(2,4)|bit(3,4)
     need(exceptional(g,g,g^bit(0,1)^bit(2,3)),"exceptional five-position pattern")

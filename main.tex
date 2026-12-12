@@ -1120,7 +1120,14 @@ red with or without a mark. Give each incidence from position 4
 one of four statuses, absent, blue, red or marked red. Require at
 least three marks in total and a mark from 4 to each side.
 Up to permutation there are 30 shapes, including shapes with zero
-contribution. For each shape take all distinct labelings. A degree
+contribution. Combinatorially, each side (a seed edge with or without
+a mark, together with its two incidences to position~4, at least one
+marked) has $2\cdot4=8$ types up to swapping its endpoints; unordered
+pairs of sides give $\binom{8+1}{2}=36$ configurations, of which
+$\binom{3+1}{2}=6$ pair two single-mark sides and have fewer than three
+marks, leaving $36-6=30$ shapes. Excluding the unique side type
+containing a marked triangle leaves $\binom{7+1}{2}-6=22$
+forest-admissible shapes. For each shape take all distinct labelings. A degree
 parent is the restriction to $0123$, with the attachment chosen
 among neighbors of 4 so that no other incidence at 4 is marked.
 For a square take the flags on $0123$ and $0124$ in those orders,
@@ -1957,13 +1964,15 @@ the exterior and allows a new assignment throughout the core.
 The following example shows why that freedom is useful.
 
 \begin{proposition}\label{prop:hole}
-For every odd $n=2a+1\ge5$ there is a finite simple graph of
-maximum degree $n$ with a full $K$-correspondence cover of $L(G)^2$
-and a fixed proper exterior coloring of a sharp odd core with
-the following property. There is a proper partial coloring extending
-the exterior with just one crossing edge $uw$ uncolored. No option
-at $uw$ is free, and uncoloring any single unfrozen neighbor frees
-none. The same exterior coloring extends to a full coloring.
+For every odd $n=2a+1\ge5$, there is a finite simple graph $G$ of
+maximum degree $n$ containing the complete five-cycle blow-up with
+cyclic part sizes $(a,a,a+1,a+1,a)$. Let $C$ be the vertex set of
+this blow-up. There is a full $K$-correspondence cover of $L(G)^2$
+and a fixed proper coloring of the rows of $G-C$ with the following
+property. There is a proper partial coloring extending the exterior
+with just one crossing edge $uw$ uncolored. No option at $uw$ is
+free, and uncoloring any single unfrozen neighbor frees none. The
+same exterior coloring extends to a full coloring.
 \end{proposition}
 
 \begin{proof}
@@ -2011,7 +2020,7 @@ The computer-dependent part of the proof is the finite coefficient
 calculation for Lemma~\ref{lem:moments}. The standalone program
 \checker\ reconstructs the six integer columns in
 Section~\ref{sec:cert} and the additional signed table in
-Section~\ref{sec:failed}. The program is 2,740,145 bytes and uses
+Section~\ref{sec:failed}. The program is 2,740,589 bytes and uses
 only the Python 3 standard library, with no file I/O or network
 access. All numerical checks use exact integer or rational arithmetic.
 A static audit of the abstract syntax tree gave \texttt{0/0/0/0}
@@ -2044,7 +2053,7 @@ coefficient by coefficient.
 \paragraph{Finite tests.}
 The program also checks the cleared reciprocal identity, the
 interval comparisons and selected numerical inequalities. Its
-56 named semantic negative controls are rejected for their
+57 named semantic negative controls are rejected for their
 specified reasons. The additional examples have the following
 scopes.
 \begin{center}
@@ -2084,7 +2093,7 @@ are analytic. These finite tests do not constitute a formal
 verification of those arguments.
 
 \paragraph{Recorded runs.}
-The two runs took about 16 seconds each and produced byte-identical
+The two runs took about 12 seconds each and produced byte-identical
 standard output of 865 bytes ending in \texttt{PASS} and a newline.
 Peak resident set size was below 150~MiB in each run.
 \begin{center}
@@ -2093,8 +2102,8 @@ Peak resident set size was below 150~MiB in each run.
 \toprule
 Interpreter and flags & Peak RSS (bytes) & Approx.\ MiB\\
 \midrule
-\texttt{python3 -W error -I -B}    & 126,926,848 & 121.05\\
-\texttt{python3 -O -W error -I -B} & 126,648,320 & 120.78\\
+\texttt{python3 -W error -I -B}    & 124,305,408 & 118.55\\
+\texttt{python3 -O -W error -I -B} & 125,812,736 & 119.98\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2102,14 +2111,14 @@ The SHA-256 digests below identify the three byte streams.
 \begin{center}
 \begin{tabular}{@{}l@{}}
 \toprule
-Program (2,740,145 bytes)\\
-{\small\texttt{bd5eb39e7b46b05f0c4f9f91835619704859975d4b9c3fb063255b8c404e3490}}\\
+Program (2,740,589 bytes)\\
+{\small\texttt{36986aa522bc10b406826e56c2378a7ffa88b6a7442f691343e7941f464e04b6}}\\
 \addlinespace[3pt]
 Decoded integer payload (6,412,487 bytes)\\
 {\small\texttt{370fed35f57c6c7dd52f6b2194acc0ec0632d111d62c62d691323efe42ee2240}}\\
 \addlinespace[3pt]
 Standard output (865 bytes)\\
-{\small\texttt{7e720900641e93ccf822832ea861e79aaa54eb22382cd137fcb971fa458fd892}}\\
+{\small\texttt{1adfe011eed66f7055bc63fecd551d1fc287ac6ed478c2c2b3ced052ada33676}}\\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -52,25 +52,25 @@ For odd degree this saves exactly $a$ over $\lfloor5\Delta^2/4\rfloor$. Adding a
 
 ## Reproducing the finite calculation
 
-The standalone verifier [`verify_exact_dp_strong_en.py`](verify_exact_dp_strong_en.py) is 2,740,145 bytes. It uses only the Python 3 standard library, performs no file I/O or network access, and uses exact integer and rational arithmetic. The compressed integer payload is embedded in the program. The AST audit gave **0/0/0/0** for assertions, floating or complex literals, true division, and forbidden I/O, OS, random or floating-point imports or names, respectively.
+The standalone verifier [`verify_exact_dp_strong_en.py`](verify_exact_dp_strong_en.py) is 2,740,589 bytes. It uses only the Python 3 standard library, performs no file I/O or network access, and uses exact integer and rational arithmetic. The compressed integer payload is embedded in the program. The AST audit gave **0/0/0/0** for assertions, floating or complex literals, true division, and forbidden I/O, OS, random or floating-point imports or names, respectively.
 
 ~~~sh
 python3 -W error -I -B verify_exact_dp_strong_en.py
 python3 -O -W error -I -B verify_exact_dp_strong_en.py
 ~~~
 
-The recorded runs produced byte-identical standard output (865 bytes, ending in `PASS` and a newline). Both took about 16 seconds and used less than 150 MiB of peak resident memory.
+The recorded runs produced byte-identical standard output (865 bytes, ending in `PASS` and a newline). Both took about 12 seconds and used less than 150 MiB of peak resident memory.
 
 | Interpreter and flags | Peak RSS (bytes) | Approx. MiB |
 | --- | ---: | ---: |
-| `python3 -W error -I -B` | 126,926,848 | 121.05 |
-| `python3 -O -W error -I -B` | 126,648,320 | 120.78 |
+| `python3 -W error -I -B` | 124,305,408 | 118.55 |
+| `python3 -O -W error -I -B` | 125,812,736 | 119.98 |
 
 | SHA-256 input | Digest |
 | --- | --- |
-| Program (2,740,145 bytes) | `bd5eb39e7b46b05f0c4f9f91835619704859975d4b9c3fb063255b8c404e3490` |
+| Program (2,740,589 bytes) | `36986aa522bc10b406826e56c2378a7ffa88b6a7442f691343e7941f464e04b6` |
 | Decoded integer payload (6,412,487 bytes) | `370fed35f57c6c7dd52f6b2194acc0ec0632d111d62c62d691323efe42ee2240` |
-| Standard output (865 bytes) | `7e720900641e93ccf822832ea861e79aaa54eb22382cd137fcb971fa458fd892` |
+| Standard output (865 bytes) | `1adfe011eed66f7055bc63fecd551d1fc287ac6ed478c2c2b3ced052ada33676` |
 
 ### Integer certificate
 
@@ -82,7 +82,7 @@ The proof uses the finite integer certificate in Section 5.3 and the additional 
 | $H_2$, columns 1–4 | 377,649 | 2,058 | 0 |
 | $H_2$, column 5 | 377,629 | 2,078 | 0 |
 
-All 8 defect classes have coefficients at least $10^{-8}$ of the column scale in every column. The extra failed-linkage table has 22 touched classes, 132 entries and 0 negative entries. Independent inverse enumeration of 30 marked shapes gives the same coefficients. The verifier rejects 56 named semantic negative controls for their specified reasons.
+All 8 defect classes have coefficients at least $10^{-8}$ of the column scale in every column. The extra failed-linkage table has 22 touched classes, 132 entries and 0 negative entries. Independent inverse enumeration of 30 marked shapes gives the same coefficients. The verifier rejects 57 named semantic negative controls for their specified reasons.
 
 ### Auxiliary finite checks
 
